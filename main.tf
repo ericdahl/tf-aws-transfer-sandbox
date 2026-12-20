@@ -15,7 +15,7 @@ resource "aws_s3_bucket" "default" {
   force_destroy = true
 }
 
-resource "aws_s3_bucket_object" "default_hello" {
+resource "aws_s3_object" "default_hello" {
   bucket = aws_s3_bucket.default.bucket
   key    = "hello.txt"
 
@@ -23,11 +23,11 @@ resource "aws_s3_bucket_object" "default_hello" {
 }
 
 resource "aws_eip" "transfer_us_east_1a" {
-  vpc = true
+  domain = "vpc"
 }
 
 resource "aws_eip" "transfer_us_east_1b" {
-  vpc = true
+  domain = "vpc"
 }
 
 resource "aws_security_group" "aws_transfer" {
