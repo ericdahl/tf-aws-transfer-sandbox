@@ -105,7 +105,7 @@ resource "aws_lambda_function" "custom_identity_provider" {
   function_name = "tf-aws-transfer-sandbox"
   role          = aws_iam_role.aws_transfer_lambda.arn
 
-  runtime = "python3.9"
+  runtime = "python3.13"
   handler = "main.handler"
 
   source_code_hash = filebase64sha256(data.archive_file.lambda.output_path)
